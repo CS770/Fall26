@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Crit worksheet — CS 770 · Fall 2026</title>
+  <meta name="description" content="Crit card and notes for the Nov 30 Studio Crit. Notes stay in your browser; nothing is uploaded.">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cs770-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+  <style>
+    .card { border-left: 4px solid var(--link); background: var(--surface); padding: 0.8em 1.2em; border-radius: var(--radius); }
+    .card dt { font-weight: 600; margin-top: 0.5em; }
+    .card dd { margin: 0.1em 0 0 0; }
+    .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(13em, 1fr)); gap: 0.8em 1.4em; }
+    .three h3 { margin: 0.2em 0; font-size: 1.05rem; }
+    .three p { margin: 0; }
+    .tablewrap { overflow-x: auto; }
+    table.cyc { border-collapse: collapse; font-size: 0.95rem; margin: 0.4em 0; }
+    table.cyc th, table.cyc td { border: 1px solid var(--border); padding: 0.3em 0.6em; text-align: left; }
+    table.cyc th { background: var(--surface); }
+    details.team { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.4em 1em; margin: 0.8em 0; background: var(--surface); }
+    details.team summary { cursor: pointer; font-weight: 600; padding: 0.3em 0; }
+    .team label { display: block; font-weight: 600; margin: 0.8em 0 0.2em; }
+    .team label span { font-weight: 400; color: var(--muted); }
+    .team input, .team textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.4em 0.6em; background: var(--bg, transparent); color: var(--text); border: 1px solid var(--border); border-radius: 6px; }
+    .team textarea { min-height: 4.5em; }
+    .team .controls { margin: 0.9em 0 0.4em; display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+    .team button { font: inherit; padding: 0.35em 1em; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .copied { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="course-num">CS / Psych / EdPsych 770</p>
+      <h1>Studio Crit worksheet</h1>
+      <p class="meta">
+        Fall 2026 &middot; <strong><a href="https://bmutlu.github.io">Prof. Bilge Mutlu</a></strong> &middot;
+        University of Wisconsin&ndash;Madison<br>
+        Monday, Nov 30. Notes stay in your browser; nothing you type is uploaded.
+      </p>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="schedule.html">Schedule &amp; Readings</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="tools.html">Tools &amp; Data</a>
+        <a class="external" href="https://canvas.wisc.edu/courses/527593" target="_blank" rel="noopener">Canvas</a>
+        <button class="theme-toggle" onclick="__cs770cycle()">◐ Auto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="syllabus">
+    <section>
+      <h2>The crit card</h2>
+      <p>Read the presenting team&rsquo;s three slides against these questions, one row per slide, plus one to close.</p>
+      <dl class="card">
+        <dt>Question</dt>
+        <dd>Is it clear, and answerable with what the team collected?</dd>
+        <dt>Analysis</dt>
+        <dd>Is it right for this kind of data, and is there enough of it?</dd>
+        <dt>Results</dt>
+        <dd>Does the evidence support the claim as stated? Is there a comparison behind it (below)?</dd>
+        <dt>Next</dt>
+        <dd>What one change would most improve the talk or the paper?</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Does it help the human? Compared to what?</h2>
+      <p>A claim that the system helps needs a comparison. What it looks like depends on the kind of study.</p>
+      <div class="three">
+        <div>
+          <h3>Experiment / survey</h3>
+          <p>Which arm the claim needs (human alone, AI alone, human + AI), and which the team has. Evidence: effect size with a CI.</p>
+        </div>
+        <div>
+          <h3>Field / qualitative</h3>
+          <p>How people work now, or how the pattern varies across participants and settings; where the theme does not hold. Evidence: themes with excerpts from more than one participant.</p>
+        </div>
+        <div>
+          <h3>Design-led</h3>
+          <p>The status quo or an alternative design. Evidence: what people did in the sessions, not what the design intended.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The per-team cycle</h2>
+      <div class="tablewrap">
+        <table class="cyc">
+          <tr><th>Phase</th><th>2-team table</th><th>3-team table</th><th>What happens</th></tr>
+          <tr><td>Present</td><td>6 min</td><td>4 min</td><td>The team&rsquo;s three slides</td></tr>
+          <tr><td>Silent writing</td><td>3 min</td><td>2 min</td><td>Each reviewer notes one strength and one concern</td></tr>
+          <tr><td>Round-robin</td><td>9 min</td><td>6 min</td><td>Go through the card one row at a time; build, don&rsquo;t repeat</td></tr>
+          <tr><td>Respond &amp; commit</td><td>3 min</td><td>2 min</td><td>The team names one change it will make</td></tr>
+        </table>
+      </div>
+      <p>Then the <strong>2-minute dry run</strong>: each team gives its Dec 7 talk, the same three slides plus one implication. The table answers one question: what should the team cut?</p>
+    </section>
+
+    <section>
+      <h2>Notes</h2>
+      <p>The Scribe fills in one section per presenting team, then copies it and sends it to that team. Presenting teams can keep their own notes here too.</p>
+      <div id="teams"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        CS / Psych / EdPsych 770 &middot; Human-Computer Interaction &middot; Fall 2026<br>
+        <a href="https://bmutlu.github.io">Prof. Bilge Mutlu</a> &middot;
+        <a href="https://www.cs.wisc.edu/">Department of Computer Sciences</a>,
+        University of Wisconsin&ndash;Madison
+      </p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var FIELDS = [
+      ['team', 'Presenting team', '', 'input'],
+      ['strength', 'Strengths', 'from silent writing', 'textarea'],
+      ['concern', 'Concerns', 'from silent writing', 'textarea'],
+      ['question', 'Question', 'clear, and answerable with what they collected?', 'textarea'],
+      ['analysis', 'Analysis', 'right for this kind of data, and enough of it?', 'textarea'],
+      ['results', 'Results', 'evidence supports the claim? comparison behind it?', 'textarea'],
+      ['change', 'Committed change', 'the one change the team will make', 'textarea'],
+      ['cut', 'Dry run: what to cut', '', 'textarea']
+    ];
+    var KEY = 'cs770-studio-crit-nov30';
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { data = {}; }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+
+    var host = document.getElementById('teams');
+    for (var t = 1; t <= 3; t++) {
+      var det = document.createElement('details');
+      det.className = 'team';
+      if (t === 1) det.open = true;
+      var sum = document.createElement('summary');
+      sum.textContent = 'Team ' + t;
+      det.appendChild(sum);
+      FIELDS.forEach(function (f) {
+        var id = 't' + t + '-' + f[0];
+        var lab = document.createElement('label');
+        lab.htmlFor = id;
+        lab.innerHTML = f[1] + (f[2] ? ' <span>(' + f[2] + ')</span>' : '');
+        var el = document.createElement(f[3]);
+        el.id = id;
+        el.value = data[id] || '';
+        el.addEventListener('input', function () { data[id] = el.value; save(); });
+        if (f[0] === 'team') el.addEventListener('input', (function (s, n) { return function () { s.textContent = 'Team ' + n + (this.value ? ': ' + this.value : ''); }; })(sum, t));
+        det.appendChild(lab); det.appendChild(el);
+      });
+      if (data['t' + t + '-team']) sum.textContent = 'Team ' + t + ': ' + data['t' + t + '-team'];
+      var ctl = document.createElement('div'); ctl.className = 'controls';
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy these notes';
+      var msg = document.createElement('span'); msg.className = 'copied'; msg.setAttribute('aria-live', 'polite');
+      b.addEventListener('click', (function (n, m) { return function () {
+        var lines = ['Studio Crit notes, Nov 30'];
+        FIELDS.forEach(function (f) { var v = (data['t' + n + '-' + f[0]] || '').trim(); if (v) lines.push(f[1] + ': ' + v); });
+        var text = lines.join('\n\n');
+        function ok() { m.textContent = 'Copied. Paste it into the team’s chat or doc.'; }
+        function fail() { m.textContent = 'Copy did not work here; select the text and copy it by hand.'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail); else fail();
+      }; })(t, msg));
+      ctl.appendChild(b); ctl.appendChild(msg);
+      det.appendChild(ctl);
+      host.appendChild(det);
+    }
+  })();
+  </script>
+</body>
+</html>
